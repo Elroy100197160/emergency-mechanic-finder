@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Mechanic extends Model
+{
+    protected $fillable = [
+        'name',
+        'email',
+        'phone',
+        'business_name',
+        'address',
+        'district',
+        'vehicle_types',
+        'services',
+        'latitude',
+        'longitude',
+        'is_available',
+        'rating',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'latitude' => 'decimal:7',
+            'longitude' => 'decimal:7',
+            'is_available' => 'boolean',
+            'rating' => 'decimal:2',
+        ];
+    }
+}
