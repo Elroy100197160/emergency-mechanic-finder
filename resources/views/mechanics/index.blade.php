@@ -7,9 +7,6 @@
 
     <title>Find a Mechanic | MechanicFinder</title>
 
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
     <style>
         * { box-sizing: border-box; }
 
@@ -111,7 +108,6 @@
             height: 450px;
             border-radius: 10px;
             border: 1px solid #cbd5e1;
-            z-index: 1;
         }
 
         .mechanic-card h3 {
@@ -120,6 +116,28 @@
         }
 
         .mechanic-card p { line-height: 1.7; }
+
+        /* Premium Full Profile Button */
+        .profile-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, #142238, #263f60);
+            color: #ffffff;
+            border: 1px solid #d6a43b;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .profile-link:hover {
+            background: linear-gradient(135deg, #d49a28, #f5bd50);
+            color: #101a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(16, 26, 43, 0.15);
+        }
 
         .rank {
             display: inline-block;
@@ -344,7 +362,7 @@
 
     </section>
 
-    <!-- Mechanic Map -->
+    <!-- Google Maps -->
     <section class="map-section">
 
         <h2>📍 Mechanic Locations Map</h2>
@@ -356,7 +374,7 @@
         <div id="mechanic-map"></div>
 
         <p>
-            <small>Map data and tiles © OpenStreetMap contributors.</small>
+            <small>Map provided by Google Maps Platform.</small>
         </p>
 
     </section>
@@ -407,7 +425,6 @@
 
                         <h4>Individual Criteria Scores</h4>
 
-                        <!-- Distance Score -->
                         <div class="score-row">
                             <span>Distance</span>
 
@@ -428,7 +445,6 @@
                             </div>
                         @endif
 
-                        <!-- Vehicle Compatibility Score -->
                         <div class="score-row">
                             <span>Vehicle Compatibility</span>
 
@@ -443,7 +459,6 @@
                             </div>
                         </div>
 
-                        <!-- Service Compatibility Score -->
                         <div class="score-row">
                             <span>Service Compatibility</span>
 
@@ -458,7 +473,6 @@
                             </div>
                         </div>
 
-                        <!-- Availability Score -->
                         <div class="score-row">
                             <span>Availability</span>
 
@@ -473,7 +487,6 @@
                             </div>
                         </div>
 
-                        <!-- Customer Rating Score -->
                         <div class="score-row">
                             <span>Customer Rating</span>
 
@@ -543,6 +556,14 @@
 
                     @endif
 
+                    <!-- Open Individual Mechanic Profile -->
+                    <a
+                        href="{{ route('mechanics.show', $mechanic->id) }}"
+                        class="profile-link"
+                    >
+                        View Full Profile →
+                    </a>
+
                 </div>
 
             @endforeach
@@ -566,8 +587,6 @@
 <footer>
     Emergency Mechanic Finder | Sri Lanka
 </footer>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
     // Get driver's current GPS location
@@ -621,92 +640,147 @@
     const driverLatitude = @json($driverLatitude);
     const driverLongitude = @json($driverLongitude);
 
-    // Create Sri Lanka map
-    const map = L.map('mechanic-map').setView([7.8731, 80.7718], 7);
+    // Google Maps initialisation callback
+    function initMap() {
 
-    // OpenStreetMap tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-        maxZoom: 19
-    }).addTo(map);
+        const sriLanka = {
+            lat: 7.8731,
+            lng: 80.7718
+        };
 
-    // Create safe popup content
-    function createPopup(lines) {
+        const map = new google.maps.Map(
+            document.getElementById('mechanic-map'),
+            {
+                center: sriLanka,
+                zoom: 7,
+                mapTypeControl: true,
+                streetViewControl: false,
+                fullscreenControl: true
+            }
+        );
 
-        const popup = document.createElement('div');
+        const bounds = new google.maps.LatLngBounds();
+        let markerCount = 0;
 
-        lines.forEach(function(line) {
+        const infoWindow = new google.maps.InfoWindow();
 
-            const item = document.createElement('div');
-            item.textContent = line;
-            popup.appendChild(item);
+        // Add mechanic markers
+        mechanics.forEach(function(mechanic) {
+
+            if (
+                mechanic.latitude !== null &&
+                mechanic.longitude !== null &&
+                Number.isFinite(Number(mechanic.latitude)) &&
+                Number.isFinite(Number(mechanic.longitude))
+            ) {
+
+                const latitude = Number(mechanic.latitude);
+                const longitude = Number(mechanic.longitude);
+
+                const position = {
+                    lat: latitude,
+                    lng: longitude
+                };
+
+                const marker = new google.maps.Marker({
+                    position: position,
+                    map: map,
+                    title: mechanic.business_name || 'Mechanic location'
+                });
+
+                // Build safe information window content
+                const content = document.createElement('div');
+
+                const details = [
+                    mechanic.business_name || 'Mechanic business',
+                    'Mechanic: ' + (mechanic.name || 'Not provided'),
+                    'Address: ' + (mechanic.address || 'Not provided'),
+                    'Phone: ' + (mechanic.phone || 'Not provided'),
+                    'MCDM Score: ' + mechanic.mcdm_score + ' / 100',
+                    'Availability: ' +
+                        (mechanic.is_available ? 'Available' : 'Unavailable')
+                ];
+
+                details.forEach(function(detail) {
+
+                    const line = document.createElement('div');
+                    line.textContent = detail;
+                    content.appendChild(line);
+
+                });
+
+                marker.addListener('click', function() {
+
+                    infoWindow.setContent(content);
+                    infoWindow.open({
+                        anchor: marker,
+                        map: map
+                    });
+
+                });
+
+                bounds.extend(position);
+                markerCount++;
+            }
 
         });
 
-        return popup;
-    }
-
-    const mapPoints = [];
-
-    // Add mechanic markers
-    mechanics.forEach(function(mechanic) {
-
+        // Add driver's current location marker
         if (
-            mechanic.latitude !== null &&
-            mechanic.longitude !== null &&
-            Number.isFinite(Number(mechanic.latitude)) &&
-            Number.isFinite(Number(mechanic.longitude))
+            driverLatitude !== null &&
+            driverLongitude !== null &&
+            Number.isFinite(Number(driverLatitude)) &&
+            Number.isFinite(Number(driverLongitude))
         ) {
 
-            const latitude = Number(mechanic.latitude);
-            const longitude = Number(mechanic.longitude);
+            const driverPosition = {
+                lat: Number(driverLatitude),
+                lng: Number(driverLongitude)
+            };
 
-            const marker = L.marker([latitude, longitude]).addTo(map);
+            const driverMarker = new google.maps.Marker({
+                position: driverPosition,
+                map: map,
+                title: 'Your Current Location',
+                icon: {
+                    url: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png'
+                }
+            });
 
-            marker.bindPopup(createPopup([
-                mechanic.business_name,
-                'Mechanic: ' + mechanic.name,
-                'Address: ' + mechanic.address,
-                'Phone: ' + mechanic.phone,
-                'MCDM Score: ' + mechanic.mcdm_score + ' / 100',
-                'Availability: ' +
-                    (mechanic.is_available ? 'Available' : 'Unavailable')
-            ]));
+            driverMarker.addListener('click', function() {
 
-            mapPoints.push([latitude, longitude]);
+                infoWindow.setContent('Your Current Location');
+                infoWindow.open({
+                    anchor: driverMarker,
+                    map: map
+                });
+
+            });
+
+            bounds.extend(driverPosition);
+            markerCount++;
         }
-    });
 
-    // Add driver marker
-    if (
-        driverLatitude !== null &&
-        driverLongitude !== null &&
-        Number.isFinite(Number(driverLatitude)) &&
-        Number.isFinite(Number(driverLongitude))
-    ) {
+        // Zoom to show all markers
+        if (markerCount > 0) {
 
-        const driverPosition = [
-            Number(driverLatitude),
-            Number(driverLongitude)
-        ];
+            map.fitBounds(bounds);
 
-        L.marker(driverPosition)
-            .addTo(map)
-            .bindPopup('Your Current Location')
-            .openPopup();
+            if (markerCount === 1) {
+                map.setZoom(14);
+            }
 
-        mapPoints.push(driverPosition);
-    }
-
-    // Zoom to markers
-    if (mapPoints.length > 0) {
-
-        map.fitBounds(mapPoints, {
-            padding: [40, 40],
-            maxZoom: 14
-        });
+        }
 
     }
+
+</script>
+
+<!-- Google Maps JavaScript API -->
+<script
+    src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&callback=initMap&loading=async"
+    async
+    defer>
 </script>
 
 </body>

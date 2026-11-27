@@ -9,14 +9,14 @@
     <style>
         * {
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', Arial, sans-serif;
         }
 
         body {
             margin: 0;
             padding: 40px 15px;
-            background: #f4f7fb;
-            color: #172033;
+            background: #F1F5F9;
+            color: #102A43;
         }
 
         .container {
@@ -24,12 +24,12 @@
             margin: auto;
             padding: 35px;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px #00000012;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(16,42,67,0.10);
         }
 
         h1 {
-            color: #102b46;
+            color: #102A43;
             text-align: center;
         }
 
@@ -48,25 +48,26 @@
         input {
             width: 100%;
             padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            border-radius: 9px;
         }
 
         button {
             width: 100%;
             padding: 15px;
             margin-top: 25px;
-            background: #176b87;
+            background: #2563EB;
             color: white;
             border: none;
-            border-radius: 6px;
-            font-size: 16px;
+            border-radius: 9px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
+            transition: background 0.2s ease;
         }
 
         .gps-button {
-            background: #15803d;
+            background: #16A34A;
             margin-top: 12px;
         }
 
@@ -81,12 +82,28 @@
             background: #dcfce7;
             color: #166534;
             padding: 12px;
-            border-radius: 6px;
+            border-radius: 9px;
         }
 
         .error {
-            color: #dc2626;
+            color: #B91C1C;
             font-size: 14px;
+        }
+
+        button:hover {
+            filter: brightness(0.94);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 20px 12px; }
+            .container { padding: 24px 18px; }
+            h1 { font-size: 24px; }
         }
     </style>
 </head>

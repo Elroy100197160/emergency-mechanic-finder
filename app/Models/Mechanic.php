@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Mechanic extends Model
 {
@@ -29,5 +30,10 @@ class Mechanic extends Model
             'is_available' => 'boolean',
             'rating' => 'decimal:2',
         ];
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
     }
 }
