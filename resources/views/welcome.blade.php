@@ -86,6 +86,20 @@
             border-radius: 7px;
         }
 
+        /* Register Dropdown */
+        .register-dropdown {
+            position: relative;
+        }
+
+        .register-dropdown summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .register-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
         nav .register-button {
             background: #2563EB;
             color: white;
@@ -96,6 +110,41 @@
         nav .register-button:hover {
             background: #1D4ED8;
             color: white;
+        }
+
+        .register-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 210px;
+            background: #ffffff;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            z-index: 200;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .register-dropdown[open] .register-menu {
+            display: flex;
+        }
+
+        nav .register-menu a {
+            display: block;
+            padding: 11px 13px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        nav .register-menu a:hover {
+            background: #eff6ff;
+            color: #2563EB;
         }
 
         nav .nav-button {
@@ -444,7 +493,17 @@
             <a href="#about">About</a>
             <a href="/mechanics" class="nav-button">Find a Mechanic</a>
             <a href="/login" class="login-button">Login</a>
-            <a href="/register" class="register-button">Register</a>
+
+            <details class="register-dropdown">
+                <summary class="register-button">
+                    Register <span aria-hidden="true">▾</span>
+                </summary>
+
+                <div class="register-menu">
+                    <a href="/register">Customer Registration</a>
+                    <a href="/mechanics/register">Mechanic Registration</a>
+                </div>
+            </details>
         </nav>
     </div>
 </header>
