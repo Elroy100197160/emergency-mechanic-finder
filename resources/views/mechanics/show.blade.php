@@ -1,4 +1,4 @@
-```php
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,9 +20,7 @@
             line-height: 1.6;
         }
 
-        a {
-            text-decoration: none;
-        }
+        a { text-decoration: none; }
 
         .navbar {
             background: #101a2b;
@@ -41,9 +39,7 @@
             color: white;
         }
 
-        .brand span {
-            color: #f5b942;
-        }
+        .brand span { color: #f5b942; }
 
         .nav-link {
             color: #e5eaf2;
@@ -64,9 +60,7 @@
             margin-bottom: 20px;
         }
 
-        .back-link:hover {
-            color: #d28b13;
-        }
+        .back-link:hover { color: #d28b13; }
 
         .profile-hero {
             position: relative;
@@ -180,9 +174,7 @@
             border-bottom: 1px solid #edf0f4;
         }
 
-        .detail-row:last-child {
-            border-bottom: none;
-        }
+        .detail-row:last-child { border-bottom: none; }
 
         .detail-icon {
             width: 42px;
@@ -211,9 +203,9 @@
             overflow-wrap: anywhere;
         }
 
-        .detail-value a {
-            color: #1764b0;
-        }
+        .detail-value a { color: #1764b0; }
+
+        /* Customer rating summary */
 
         .rating-panel {
             background: linear-gradient(145deg, #fffaf0, #fff);
@@ -239,6 +231,60 @@
             margin-top: 5px;
         }
 
+        .rating-empty {
+            text-align: center;
+            padding: 8px 5px 2px;
+        }
+
+        .rating-empty-number {
+            font-size: 58px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #17243a;
+            margin-bottom: 7px;
+        }
+
+        .rating-empty-stars {
+            color: #e6a323;
+            font-size: 27px;
+            letter-spacing: 5px;
+            margin-bottom: 8px;
+        }
+
+        .rating-empty-title {
+            color: #17243a;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .rating-empty-caption {
+            color: #778396;
+            font-size: 13px;
+        }
+
+        .first-review-box {
+            margin-top: 20px;
+            padding: 17px;
+            background: #fff5df;
+            border: 1px solid #f3dfb5;
+            border-radius: 13px;
+            text-align: left;
+        }
+
+        .first-review-title {
+            color: #80540d;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .first-review-description {
+            color: #786345;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
         .tag-list {
             display: flex;
             flex-wrap: wrap;
@@ -262,63 +308,54 @@
             border-color: #f5e2bd;
         }
 
-        .full-width {
-            margin-top: 22px;
-        }
+        .full-width { margin-top: 22px; }
 
-        #profile-map {
-            width: 100%;
-            height: 340px;
-            border-radius: 13px;
-            background: #edf1f6;
-        }
+        /* Customer review form */
 
-        .map-fallback {
-            padding: 25px;
-            background: #f4f6f9;
-            border-radius: 12px;
-            color: #58677a;
+        .review-intro {
+            color: #778396;
+            font-size: 14px;
+            margin-bottom: 22px;
         }
-
-        .map-link {
-            display: inline-block;
-            margin-top: 12px;
-            color: #1764b0;
-            font-weight: 700;
-        }
-
-        /* Customer review styles */
 
         .review-form {
-            margin-top: 18px;
+            margin-top: 15px;
         }
 
         .review-label {
             display: block;
             font-weight: 700;
             color: #253449;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
+            font-size: 14px;
         }
 
         .star-choice {
             display: flex;
             flex-direction: row-reverse;
             justify-content: flex-end;
-            gap: 5px;
-            margin-bottom: 20px;
+            gap: 7px;
+            margin-bottom: 8px;
+            width: fit-content;
         }
 
         .star-choice input {
             position: absolute;
             opacity: 0;
-            pointer-events: none;
+            width: 1px;
+            height: 1px;
         }
 
         .star-choice label {
-            font-size: 34px;
-            color: #cbd2dc;
+            font-size: 42px;
+            color: #d4d9e1;
             cursor: pointer;
             line-height: 1.3;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .star-choice label:hover {
+            transform: scale(1.12);
         }
 
         .star-choice label:hover,
@@ -327,36 +364,57 @@
             color: #e6a323;
         }
 
+        .star-choice input:focus-visible + label {
+            outline: 2px solid #d99a25;
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .rating-help {
+            color: #8993a2;
+            font-size: 12px;
+            margin-bottom: 23px;
+        }
+
         .review-textarea {
             width: 100%;
-            min-height: 120px;
+            min-height: 135px;
             resize: vertical;
             border: 1px solid #d8e0e9;
-            border-radius: 10px;
-            padding: 13px;
+            border-radius: 12px;
+            padding: 15px;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 14px;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
+            background: #fbfcfe;
+            color: #253449;
         }
 
         .review-textarea:focus {
             outline: 2px solid #f5bd50;
             border-color: #d99a25;
+            background: white;
         }
 
         .submit-review {
-            background: #101a2b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: linear-gradient(120deg, #101a2b, #263d5c);
             color: white;
             border: none;
-            padding: 12px 22px;
-            border-radius: 9px;
-            font-weight: 700;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: 800;
             font-size: 14px;
             cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .submit-review:hover {
-            background: #263d5c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(16, 26, 43, 0.2);
         }
 
         .review-alert {
@@ -379,9 +437,10 @@
         }
 
         .login-notice {
-            padding: 17px;
+            padding: 20px;
             background: #f4f6f9;
-            border-radius: 10px;
+            border: 1px solid #e5eaf0;
+            border-radius: 12px;
             color: #58677a;
         }
 
@@ -390,14 +449,14 @@
             font-weight: 700;
         }
 
+        /* Customer reviews */
+
         .review-item {
             padding: 20px 0;
             border-bottom: 1px solid #edf0f4;
         }
 
-        .review-item:last-child {
-            border-bottom: none;
-        }
+        .review-item:last-child { border-bottom: none; }
 
         .review-heading {
             display: flex;
@@ -436,6 +495,29 @@
             font-size: 14px;
         }
 
+        /* Google Maps */
+
+        #profile-map {
+            width: 100%;
+            height: 340px;
+            border-radius: 13px;
+            background: #edf1f6;
+        }
+
+        .map-fallback {
+            padding: 25px;
+            background: #f4f6f9;
+            border-radius: 12px;
+            color: #58677a;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #1764b0;
+            font-weight: 700;
+        }
+
         .footer {
             text-align: center;
             padding: 25px;
@@ -444,13 +526,9 @@
         }
 
         @media (max-width: 760px) {
-            .navbar {
-                padding: 16px 5%;
-            }
+            .navbar { padding: 16px 5%; }
 
-            .profile-hero {
-                padding: 28px 22px;
-            }
+            .profile-hero { padding: 28px 22px; }
 
             .profile-top {
                 align-items: flex-start;
@@ -463,380 +541,437 @@
                 font-size: 36px;
             }
 
-            .profile-grid {
-                grid-template-columns: 1fr;
-            }
+            .profile-grid { grid-template-columns: 1fr; }
 
-            .panel {
-                padding: 22px;
-            }
+            .panel { padding: 22px; }
 
-            #profile-map {
-                height: 270px;
-            }
+            #profile-map { height: 270px; }
+
+            .star-choice label { font-size: 37px; }
+
+            .submit-review { width: 100%; }
         }
     </style>
 </head>
 
 <body>
 
-    <header class="navbar">
-        <a href="{{ url('/') }}" class="brand">Mechanic<span>Finder</span></a>
-        <a href="{{ url('/mechanics') }}" class="nav-link">Find Mechanics</a>
-    </header>
+<header class="navbar">
+    <a href="{{ url('/') }}" class="brand">Mechanic<span>Finder</span></a>
+    <a href="{{ url('/mechanics') }}" class="nav-link">Find Mechanics</a>
+</header>
 
-    <main class="page">
+<main class="page">
 
-        <a href="{{ url('/mechanics') }}" class="back-link">
-            ← Back to mechanic search
-        </a>
+    <a href="{{ url('/mechanics') }}" class="back-link">
+        ← Back to mechanic search
+    </a>
 
-        <section class="profile-hero">
-            <div class="profile-top">
-                <div class="business-icon">🔧</div>
+    <section class="profile-hero">
+        <div class="profile-top">
+            <div class="business-icon">🔧</div>
 
-                <div>
-                    <div class="eyebrow">Mechanic Business Profile</div>
+            <div>
+                <div class="eyebrow">Mechanic Business Profile</div>
 
-                    <h1>{{ $mechanic->business_name }}</h1>
+                <h1>{{ $mechanic->business_name }}</h1>
 
-                    <p class="mechanic-name">
-                        Managed by {{ $mechanic->name }}
-                    </p>
+                <p class="mechanic-name">
+                    Managed by {{ $mechanic->name }}
+                </p>
 
-                    @if ($mechanic->is_available)
-                        <span class="status available">● Currently Available</span>
-                    @else
-                        <span class="status unavailable">● Currently Unavailable</span>
-                    @endif
-                </div>
-            </div>
-        </section>
-
-        @php
-            $vehicleTypes = preg_split(
-                '/\s*,\s*/',
-                (string) $mechanic->vehicle_types,
-                -1,
-                PREG_SPLIT_NO_EMPTY
-            );
-
-            $services = preg_split(
-                '/\s*,\s*/',
-                (string) $mechanic->services,
-                -1,
-                PREG_SPLIT_NO_EMPTY
-            );
-
-            $reviewCount = $mechanic->reviews->count();
-
-            $rating = $reviewCount > 0
-                ? (float) $mechanic->reviews->avg('rating')
-                : 0;
-        @endphp
-
-        <div class="profile-grid">
-
-            <section class="panel">
-                <h2>Business Information</h2>
-
-                <div class="detail-row">
-                    <div class="detail-icon">👤</div>
-                    <div>
-                        <div class="detail-label">Mechanic Name</div>
-                        <div class="detail-value">{{ $mechanic->name }}</div>
-                    </div>
-                </div>
-
-                <div class="detail-row">
-                    <div class="detail-icon">📍</div>
-                    <div>
-                        <div class="detail-label">Business Address</div>
-                        <div class="detail-value">
-                            {{ $mechanic->address }}, {{ $mechanic->district }}, Sri Lanka
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-row">
-                    <div class="detail-icon">📞</div>
-                    <div>
-                        <div class="detail-label">Contact Number</div>
-                        <div class="detail-value">
-                            <a href="tel:{{ $mechanic->phone }}">
-                                {{ $mechanic->phone }}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-row">
-                    <div class="detail-icon">✉️</div>
-                    <div>
-                        <div class="detail-label">Email Address</div>
-                        <div class="detail-value">
-                            <a href="mailto:{{ $mechanic->email }}">
-                                {{ $mechanic->email }}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="panel rating-panel">
-                <h2>Customer Rating</h2>
-
-                @if ($reviewCount > 0)
-                    <div class="rating-number">
-                        {{ number_format($rating, 2) }}
-                        <span style="font-size:18px;color:#788497;">/ 5</span>
-                    </div>
-
-                    <div class="stars">
-                        @for ($i = 1; $i <= 5; $i++)
-                            {{ $i <= round($rating) ? '★' : '☆' }}
-                        @endfor
-                    </div>
-
-                    <p class="rating-caption">
-                        Based on {{ $reviewCount }}
-                        {{ $reviewCount === 1 ? 'customer review' : 'customer reviews' }}
-                    </p>
+                @if ($mechanic->is_available)
+                    <span class="status available">● Currently Available</span>
                 @else
-                    <div class="rating-number">Not Rated</div>
-                    <p class="rating-caption">
-                        No customer ratings submitted yet.
-                    </p>
+                    <span class="status unavailable">● Currently Unavailable</span>
                 @endif
-            </section>
-
+            </div>
         </div>
+    </section>
 
-        <section class="panel full-width">
-            <h2>Supported Vehicle Types</h2>
+    @php
+        $vehicleTypes = preg_split(
+            '/\s*,\s*/',
+            (string) $mechanic->vehicle_types,
+            -1,
+            PREG_SPLIT_NO_EMPTY
+        );
 
-            <div class="tag-list">
-                @forelse ($vehicleTypes as $vehicle)
-                    <span class="tag">{{ trim($vehicle) }}</span>
-                @empty
-                    <span class="detail-value">No vehicle types listed.</span>
-                @endforelse
+        $services = preg_split(
+            '/\s*,\s*/',
+            (string) $mechanic->services,
+            -1,
+            PREG_SPLIT_NO_EMPTY
+        );
+
+        $reviewCount = $mechanic->reviews->count();
+
+        $rating = $reviewCount > 0
+            ? (float) $mechanic->reviews->avg('rating')
+            : 0;
+    @endphp
+
+    <div class="profile-grid">
+
+        <section class="panel">
+            <h2>Business Information</h2>
+
+            <div class="detail-row">
+                <div class="detail-icon">👤</div>
+                <div>
+                    <div class="detail-label">Mechanic Name</div>
+                    <div class="detail-value">{{ $mechanic->name }}</div>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-icon">📍</div>
+                <div>
+                    <div class="detail-label">Business Address</div>
+                    <div class="detail-value">
+                        {{ $mechanic->address }}, {{ $mechanic->district }}, Sri Lanka
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-icon">📞</div>
+                <div>
+                    <div class="detail-label">Contact Number</div>
+                    <div class="detail-value">
+                        <a href="tel:{{ $mechanic->phone }}">
+                            {{ $mechanic->phone }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-icon">✉️</div>
+                <div>
+                    <div class="detail-label">Email Address</div>
+                    <div class="detail-value">
+                        <a href="mailto:{{ $mechanic->email }}">
+                            {{ $mechanic->email }}
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="panel full-width">
-            <h2>Available Services</h2>
+        <!-- Customer Rating Summary -->
 
-            <div class="tag-list">
-                @forelse ($services as $service)
-                    <span class="tag service-tag">✓ {{ trim($service) }}</span>
-                @empty
-                    <span class="detail-value">No services listed.</span>
-                @endforelse
-            </div>
-        </section>
+        <section class="panel rating-panel">
+            <h2>Customer Rating</h2>
 
-        <!-- Customer rating and review form -->
+            @if ($reviewCount > 0)
 
-        <section class="panel full-width">
-            <h2>
-                {{ $existingReview ? 'Update Your Review' : 'Rate This Mechanic' }}
-            </h2>
-
-            @if (session('success'))
-                <div class="review-alert success-alert">
-                    {{ session('success') }}
+                <div class="rating-number">
+                    {{ number_format($rating, 2) }}
+                    <span style="font-size:18px;color:#788497;">/ 5</span>
                 </div>
-            @endif
 
-            @if ($errors->any())
-                <div class="review-alert error-alert">
-                    <strong>Please correct the following:</strong>
-                    <ul style="padding-left: 20px; margin-top: 6px;">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+                <div class="stars">
+                    @for ($i = 1; $i <= 5; $i++)
+                        {{ $i <= round($rating) ? '★' : '☆' }}
+                    @endfor
                 </div>
-            @endif
 
-            @auth
-                <p style="color:#778396;font-size:14px;margin-bottom:18px;">
-                    Share your experience to help other customers choose a mechanic.
-                    You can submit one review per mechanic and update it later.
+                <p class="rating-caption">
+                    Based on {{ $reviewCount }}
+                    {{ $reviewCount === 1 ? 'customer review' : 'customer reviews' }}
                 </p>
 
-                <form
-                    class="review-form"
-                    method="POST"
-                    action="{{ route('mechanics.reviews.store', $mechanic) }}"
-                >
-                    @csrf
-
-                    <label class="review-label">
-                        Select your rating
-                    </label>
-
-                    <div class="star-choice">
-                        @for ($i = 5; $i >= 1; $i--)
-                            <input
-                                type="radio"
-                                id="rating-{{ $i }}"
-                                name="rating"
-                                value="{{ $i }}"
-                                required
-                                @checked((int) old('rating', $existingReview?->rating) === $i)
-                            >
-
-                            <label for="rating-{{ $i }}" title="{{ $i }} stars">
-                                ★
-                            </label>
-                        @endfor
-                    </div>
-
-                    <label class="review-label" for="review">
-                        Your written review (optional)
-                    </label>
-
-                    <textarea
-                        class="review-textarea"
-                        id="review"
-                        name="review"
-                        maxlength="2000"
-                        placeholder="Share your experience with this mechanic..."
-                    >{{ old('review', $existingReview?->review) }}</textarea>
-
-                    <button type="submit" class="submit-review">
-                        {{ $existingReview ? 'Update My Review' : 'Submit My Rating' }}
-                    </button>
-                </form>
             @else
-                <div class="login-notice">
-                    Please <a href="{{ route('login') }}">log in</a>
-                    to submit a customer rating and review.
-                </div>
-            @endauth
-        </section>
 
-        <!-- Customer reviews list -->
+                <div class="rating-empty">
 
-        <section class="panel full-width">
-            <h2>Customer Reviews ({{ $reviewCount }})</h2>
+                    <div class="rating-empty-number">—</div>
 
-            @forelse ($mechanic->reviews as $review)
-                <div class="review-item">
-
-                    <div class="review-heading">
-                        <span class="reviewer-name">
-                            {{ $review->user?->name ?? 'Customer' }}
-                        </span>
-
-                        <span class="review-date">
-                            {{ $review->created_at->format('d M Y') }}
-                        </span>
+                    <div class="rating-empty-stars">
+                        ★★★★★
                     </div>
 
-                    <div class="review-stars">
-                        @for ($i = 1; $i <= 5; $i++)
-                            {{ $i <= $review->rating ? '★' : '☆' }}
-                        @endfor
+                    <div class="rating-empty-title">
+                        Not Rated Yet
                     </div>
 
-                    @if ($review->review)
-                        <p class="review-comment">
-                            {{ $review->review }}
+                    <p class="rating-empty-caption">
+                        No customer ratings submitted yet
+                    </p>
+
+                    <div class="first-review-box">
+                        <div class="first-review-title">
+                            ✨ Be the first to review!
+                        </div>
+
+                        <p class="first-review-description">
+                            Your feedback will help other customers choose
+                            a mechanic with confidence.
                         </p>
-                    @endif
+                    </div>
 
                 </div>
-            @empty
-                <p class="empty-reviews">
-                    No customer reviews yet. Be the first to rate this mechanic.
-                </p>
-            @endforelse
+
+            @endif
         </section>
 
-        <section class="panel full-width">
-            <h2>Business Location</h2>
+    </div>
 
-            @if ($mechanic->latitude !== null && $mechanic->longitude !== null)
+    <section class="panel full-width">
+        <h2>Supported Vehicle Types</h2>
 
-                <div id="profile-map"></div>
+        <div class="tag-list">
+            @forelse ($vehicleTypes as $vehicle)
+                <span class="tag">{{ trim($vehicle) }}</span>
+            @empty
+                <span class="detail-value">No vehicle types listed.</span>
+            @endforelse
+        </div>
+    </section>
 
-                <a
-                    class="map-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://www.google.com/maps/dir/?api=1&destination={{ $mechanic->latitude }},{{ $mechanic->longitude }}"
-                >
-                    Get directions on Google Maps →
-                </a>
+    <section class="panel full-width">
+        <h2>Available Services</h2>
 
-                @if (config('services.google_maps.key'))
-                    <script>
-                        function initMechanicProfileMap() {
-                            const location = {
-                                lat: Number(@json($mechanic->latitude)),
-                                lng: Number(@json($mechanic->longitude))
-                            };
+        <div class="tag-list">
+            @forelse ($services as $service)
+                <span class="tag service-tag">✓ {{ trim($service) }}</span>
+            @empty
+                <span class="detail-value">No services listed.</span>
+            @endforelse
+        </div>
+    </section>
 
-                            const map = new google.maps.Map(
-                                document.getElementById('profile-map'),
-                                {
-                                    center: location,
-                                    zoom: 15,
-                                    mapTypeControl: true,
-                                    streetViewControl: true,
-                                    fullscreenControl: true
-                                }
-                            );
+    <!-- Interactive Customer Rating and Review Form -->
 
-                            const marker = new google.maps.Marker({
-                                position: location,
-                                map: map,
-                                title: @json($mechanic->business_name)
-                            });
+    <section class="panel full-width">
 
-                            const infoWindow = new google.maps.InfoWindow({
-                                content: document.createTextNode(
-                                    @json($mechanic->business_name)
-                                )
-                            });
+        <h2>
+            {{ $existingReview ? 'Update Your Review' : 'Rate This Mechanic' }}
+        </h2>
 
-                            marker.addListener('click', function () {
-                                infoWindow.open(map, marker);
-                            });
-                        }
-                    </script>
+        @if (session('success'))
+            <div class="review-alert success-alert">
+                {{ session('success') }}
+            </div>
+        @endif
 
-                    <script
-                        async
-                        defer
-                        src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&callback=initMechanicProfileMap">
-                    </script>
-                @else
-                    <p class="map-fallback">
-                        Google Maps API key is not configured. You can still use
-                        the Google Maps directions link above.
+        @if ($errors->any())
+            <div class="review-alert error-alert">
+                <strong>Please correct the following:</strong>
+
+                <ul style="padding-left:20px;margin-top:6px;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        @auth
+
+            <p class="review-intro">
+                Rate your experience and share your feedback.
+                Your review can help other customers choose the right mechanic.
+            </p>
+
+            <form
+                class="review-form"
+                method="POST"
+                action="{{ route('mechanics.reviews.store', $mechanic) }}"
+            >
+                @csrf
+
+                <label class="review-label">
+                    Select your rating
+                </label>
+
+                <div class="star-choice">
+
+                    @for ($i = 5; $i >= 1; $i--)
+
+                        <input
+                            type="radio"
+                            id="rating-{{ $i }}"
+                            name="rating"
+                            value="{{ $i }}"
+                            required
+                            @checked((int) old('rating', $existingReview?->rating) === $i)
+                        >
+
+                        <label
+                            for="rating-{{ $i }}"
+                            title="{{ $i }} stars"
+                            aria-label="{{ $i }} stars"
+                        >★</label>
+
+                    @endfor
+
+                </div>
+
+                <p class="rating-help">
+                    Choose between 1 and 5 stars
+                </p>
+
+                <label class="review-label" for="review">
+                    Your comment
+                </label>
+
+                <textarea
+                    class="review-textarea"
+                    id="review"
+                    name="review"
+                    maxlength="2000"
+                    placeholder="Write your experience about this mechanic..."
+                >{{ old('review', $existingReview?->review) }}</textarea>
+
+                <button type="submit" class="submit-review">
+                    ✉ Submit Review
+                </button>
+
+            </form>
+
+        @else
+
+            <div class="login-notice">
+                Please <a href="{{ route('login') }}">log in</a>
+                to submit a customer rating and review.
+            </div>
+
+        @endauth
+
+    </section>
+
+    <!-- Customer Reviews List -->
+
+    <section class="panel full-width">
+        <h2>Customer Reviews ({{ $reviewCount }})</h2>
+
+        @forelse ($mechanic->reviews as $review)
+
+            <div class="review-item">
+
+                <div class="review-heading">
+                    <span class="reviewer-name">
+                        {{ $review->user?->name ?? 'Customer' }}
+                    </span>
+
+                    <span class="review-date">
+                        {{ $review->created_at->format('d M Y') }}
+                    </span>
+                </div>
+
+                <div class="review-stars">
+                    @for ($i = 1; $i <= 5; $i++)
+                        {{ $i <= $review->rating ? '★' : '☆' }}
+                    @endfor
+                </div>
+
+                @if ($review->review)
+                    <p class="review-comment">
+                        {{ $review->review }}
                     </p>
                 @endif
 
+            </div>
+
+        @empty
+
+            <p class="empty-reviews">
+                No customer reviews yet. Be the first to rate this mechanic.
+            </p>
+
+        @endforelse
+    </section>
+
+    <!-- Google Maps Business Location -->
+
+    <section class="panel full-width">
+        <h2>Business Location</h2>
+
+        @if ($mechanic->latitude !== null && $mechanic->longitude !== null)
+
+            <div id="profile-map"></div>
+
+            <a
+                class="map-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.google.com/maps/dir/?api=1&destination={{ $mechanic->latitude }},{{ $mechanic->longitude }}"
+            >
+                Get directions on Google Maps →
+            </a>
+
+            @if (config('services.google_maps.key'))
+
+                <script>
+                    function initMechanicProfileMap() {
+                        const location = {
+                            lat: Number(@json($mechanic->latitude)),
+                            lng: Number(@json($mechanic->longitude))
+                        };
+
+                        const map = new google.maps.Map(
+                            document.getElementById('profile-map'),
+                            {
+                                center: location,
+                                zoom: 15,
+                                mapTypeControl: true,
+                                streetViewControl: true,
+                                fullscreenControl: true
+                            }
+                        );
+
+                        const marker = new google.maps.Marker({
+                            position: location,
+                            map: map,
+                            title: @json($mechanic->business_name)
+                        });
+
+                        const infoWindow = new google.maps.InfoWindow({
+                            content: document.createTextNode(
+                                @json($mechanic->business_name)
+                            )
+                        });
+
+                        marker.addListener('click', function () {
+                            infoWindow.open(map, marker);
+                        });
+                    }
+                </script>
+
+                <script
+                    async
+                    defer
+                    src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&callback=initMechanicProfileMap">
+                </script>
+
             @else
 
-                <div class="map-fallback">
-                    <strong>Location not registered yet.</strong>
-                    <p>This mechanic has not provided GPS coordinates for the business.</p>
-                </div>
+                <p class="map-fallback">
+                    Google Maps API key is not configured. You can still use
+                    the Google Maps directions link above.
+                </p>
 
             @endif
-        </section>
 
-    </main>
+        @else
 
-    <footer class="footer">
-        © {{ date('Y') }} MechanicFinder — Emergency Roadside Assistance in Sri Lanka
-    </footer>
+            <div class="map-fallback">
+                <strong>Location not registered yet.</strong>
+                <p>
+                    This mechanic has not provided GPS coordinates for the business.
+                </p>
+            </div>
+
+        @endif
+    </section>
+
+</main>
+
+<footer class="footer">
+    © {{ date('Y') }} MechanicFinder — Emergency Roadside Assistance in Sri Lanka
+</footer>
 
 </body>
 </html>
-```
