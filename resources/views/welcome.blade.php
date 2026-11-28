@@ -56,7 +56,13 @@
         }
 
         .logo span { color: #2563EB; }
-.logo-image { width: 260px; height: 110px; object-fit: contain; display: block; }
+
+        .logo-image {
+            width: 260px;
+            height: 110px;
+            object-fit: contain;
+            display: block;
+        }
 
         nav {
             display: flex;
@@ -150,6 +156,26 @@
 
         .primary-button:hover {
             background: #e8f3ff;
+            transform: translateY(-2px);
+        }
+
+        /* Offline Emergency Mechanic Directory Button */
+        .directory-button {
+            display: inline-block;
+            background: #0D9488;
+            color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+            margin-left: 12px;
+            text-decoration: none;
+        }
+
+        .directory-button:hover {
+            background: #0F766E;
+            color: #ffffff;
             transform: translateY(-2px);
         }
 
@@ -392,6 +418,11 @@
             .hero { padding: 60px 0; }
             .hero h1 { font-size: 36px; }
             .section-heading h2 { font-size: 26px; }
+
+            .directory-button {
+                margin-left: 0;
+                margin-top: 12px;
+            }
         }
     </style>
 </head>
@@ -436,6 +467,10 @@
 
                 <a href="/mechanics" class="primary-button">
                     Find a Mechanic &nbsp; →
+                </a>
+
+                <a href="{{ route('offline-directory.index') }}" class="directory-button">
+                    Emergency Mechanic Directory &nbsp; →
                 </a>
 
                 <div class="hero-note">
