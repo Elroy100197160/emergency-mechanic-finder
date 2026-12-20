@@ -20,6 +20,7 @@ class Mechanic extends Model
         'longitude',
         'is_available',
         'rating',
+        'profile_photo',
     ];
 
     protected function casts(): array

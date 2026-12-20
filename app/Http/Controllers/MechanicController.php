@@ -27,24 +27,19 @@ class MechanicController extends Controller
         }
 
         // Driver GPS coordinates
-        $driverLatitude = $request->input('latitude');
-        $driverLongitude = $request->input('longitude');
+        $latitude = $request->input('latitude');
+        $longitude = $request->input('longitude');
 
         $validLocation =
-            is_numeric($driverLatitude) &&
-            is_numeric($driverLongitude) &&
-            $driverLatitude >= -90 &&
-            $driverLatitude <= 90 &&
-            $driverLongitude >= -180 &&
-            $driverLongitude <= 180;
+            is_numeric($latitude) &&
+            is_numeric($longitude) &&
+            (float) $latitude >= -90 &&
+            (float) $latitude <= 90 &&
+            (float) $longitude >= -180 &&
+            (float) $longitude <= 180;
 
-        if ($validLocation) {
-            $driverLatitude = (float) $driverLatitude;
-            $driverLongitude = (float) $driverLongitude;
-        } else {
-            $driverLatitude = null;
-            $driverLongitude = null;
-        }
+        $driverLatitude = $validLocation ? (float) $latitude : null;
+        $driverLongitude = $validLocation ? (float) $longitude : null;
 
         // Selected vehicle and service
         $requestedVehicle = $request->input('vehicle_type');
@@ -52,10 +47,7 @@ class MechanicController extends Controller
 
         if (
             !is_string($requestedVehicle) ||
-            in_array(
-                strtolower(trim($requestedVehicle)),
-                ['', 'all', 'all vehicles']
-            )
+            in_array(strtolower(trim($requestedVehicle)), ['', 'all', 'all vehicles'])
         ) {
             $requestedVehicle = null;
         } else {
@@ -64,10 +56,7 @@ class MechanicController extends Controller
 
         if (
             !is_string($requestedService) ||
-            in_array(
-                strtolower(trim($requestedService)),
-                ['', 'all', 'all services']
-            )
+            in_array(strtolower(trim($requestedService)), ['', 'all', 'all services'])
         ) {
             $requestedService = null;
         } else {
@@ -77,7 +66,7 @@ class MechanicController extends Controller
         // Retrieve mechanics from MySQL
         $mechanics = $query->latest()->get();
 
-        // Filter incompatible mechanics first
+        // Filter incompatible mechanics
         if ($requestedVehicle !== null) {
             $mechanics = $mechanics->filter(function ($mechanic) use ($requestedVehicle) {
                 return $this->matchesVehicle(
@@ -98,7 +87,7 @@ class MechanicController extends Controller
 
         $mechanics = $mechanics->values();
 
-        // Initial MCDM weights
+        // Fixed MCDM weights: total = 100%
         $baseWeights = [
             'distance' => 30,
             'vehicle' => 25,
@@ -111,11 +100,7 @@ class MechanicController extends Controller
 
         foreach ($mechanics as $mechanic) {
 
-            $weights = $baseWeights;
-
-            // 1. Distance score
-            $distanceScore = null;
-
+            // 1. Distance score (30%)
             $hasMechanicLocation =
                 $mechanic->latitude !== null &&
                 $mechanic->longitude !== null;
@@ -133,10 +118,7 @@ class MechanicController extends Controller
 
                 $distanceScore = max(
                     0,
-                    min(
-                        100,
-                        100 * (1 - ($distance / $maximumDistanceKm))
-                    )
+                    min(100, 100 * (1 - ($distance / $maximumDistanceKm)))
                 );
 
                 $mechanic->distance_score = round($distanceScore, 2);
@@ -146,36 +128,23 @@ class MechanicController extends Controller
                 $mechanic->distance_km = null;
                 $mechanic->distance_score = null;
 
-                unset($weights['distance']);
+                // Missing GPS contributes zero
+                $distanceScore = 0;
             }
 
-            if (!$validLocation) {
-                unset($weights['distance']);
-            }
-
-            // 2. Vehicle compatibility
+            // 2. Vehicle compatibility (25%)
+            // Incompatible mechanics were already filtered.
+            // No preference is treated as neutral.
             $vehicleScore = 100;
+            $mechanic->vehicle_score = 100;
 
-            if ($requestedVehicle !== null) {
-                $vehicleScore = 100;
-            } else {
-                unset($weights['vehicle']);
-            }
-
-            $mechanic->vehicle_score = round($vehicleScore, 2);
-
-            // 3. Service compatibility
+            // 3. Service compatibility (20%)
+            // Incompatible mechanics were already filtered.
+            // No preference is treated as neutral.
             $serviceScore = 100;
+            $mechanic->service_score = 100;
 
-            if ($requestedService !== null) {
-                $serviceScore = 100;
-            } else {
-                unset($weights['service']);
-            }
-
-            $mechanic->service_score = round($serviceScore, 2);
-
-            // 4. Availability
+            // 4. Availability (15%)
             $availabilityScore = $mechanic->is_available ? 100 : 0;
 
             $mechanic->availability_score = round(
@@ -183,26 +152,24 @@ class MechanicController extends Controller
                 2
             );
 
-            // 5. Customer rating
+            // 5. Customer rating (10%)
             $rating = (float) $mechanic->rating;
 
             if ($rating > 0) {
 
                 $rating = min(5, max(0, $rating));
-
                 $ratingScore = ($rating / 5) * 100;
 
                 $mechanic->rating_score = round($ratingScore, 2);
 
             } else {
 
-                $ratingScore = null;
+                // Missing rating contributes zero
+                $ratingScore = 0;
                 $mechanic->rating_score = null;
-
-                unset($weights['rating']);
             }
 
-            // WSM criterion scores
+            // Weighted Sum Model (WSM)
             $scores = [
                 'distance' => $distanceScore,
                 'vehicle' => $vehicleScore,
@@ -211,19 +178,15 @@ class MechanicController extends Controller
                 'rating' => $ratingScore,
             ];
 
-            $totalWeight = array_sum($weights);
-
             $weightedTotal = 0;
 
-            foreach ($weights as $criterion => $weight) {
-                $weightedTotal += $scores[$criterion] * $weight;
+            foreach ($baseWeights as $criterion => $weight) {
+                $weightedTotal += $scores[$criterion] * ($weight / 100);
             }
 
-            $mechanic->mcdm_score = $totalWeight > 0
-                ? round($weightedTotal / $totalWeight, 2)
-                : 0;
-
-            $mechanic->applicable_weight = $totalWeight;
+            // Fixed 100-point scale; no weight normalisation
+            $mechanic->mcdm_score = round($weightedTotal, 2);
+            $mechanic->applicable_weight = 100;
         }
 
         // Rank by recommendation score
@@ -261,7 +224,7 @@ class MechanicController extends Controller
         ));
     }
 
-    // Check vehicle compatibility
+    // Vehicle compatibility
     private function matchesVehicle($registeredVehicles, $requestedVehicle)
     {
         $vehicles = explode(',', strtolower($registeredVehicles ?? ''));
@@ -278,8 +241,7 @@ class MechanicController extends Controller
         $requested = $aliases[$requested] ?? $requested;
 
         foreach ($vehicles as $vehicle) {
-
-            $vehicle = strtolower(trim($vehicle));
+            $vehicle = trim($vehicle);
             $vehicle = $aliases[$vehicle] ?? $vehicle;
 
             if ($vehicle === $requested) {
@@ -290,15 +252,13 @@ class MechanicController extends Controller
         return false;
     }
 
-    // Check service compatibility
+    // Service compatibility
     private function matchesService($registeredServices, $requestedService)
     {
         $services = explode(',', strtolower($registeredServices ?? ''));
-
         $requested = strtolower(trim($requestedService));
 
         foreach ($services as $service) {
-
             if (trim($service) === $requested) {
                 return true;
             }
@@ -307,7 +267,7 @@ class MechanicController extends Controller
         return false;
     }
 
-    // Calculate distance using the Haversine formula
+    // Haversine distance calculation
     private function calculateDistance(
         $latitude1,
         $longitude1,
@@ -329,7 +289,7 @@ class MechanicController extends Controller
         return $earthRadius * $c;
     }
 
-    // Display an individual mechanic profile
+    // Display mechanic profile
     public function show(Mechanic $mechanic)
     {
         $mechanic->load('reviews.user');
@@ -346,13 +306,13 @@ class MechanicController extends Controller
         ));
     }
 
-    // Display mechanic registration form
+    // Registration form
     public function create()
     {
         return view('mechanics.create');
     }
 
-    // Register a mechanic
+    // Register mechanic with optional profile photo
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -366,7 +326,15 @@ class MechanicController extends Controller
             'services' => 'required|string|max:255',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
+            'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        // Save uploaded photo
+        if ($request->hasFile('profile_photo')) {
+            $validated['profile_photo'] = $request
+                ->file('profile_photo')
+                ->store('mechanic-profiles', 'public');
+        }
 
         Mechanic::create($validated);
 
